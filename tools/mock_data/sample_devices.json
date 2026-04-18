@@ -1,0 +1,51 @@
+{
+  "devices": [
+    {
+      "name": "Temperature Sensor 1",
+      "type": "temperature",
+      "model": "TMP36",
+      "location": "Building A, Room 101",
+      "capabilities": ["read_temperature"],
+      "metadata": {
+        "manufacturer": "Analog Devices",
+        "firmware_version": "1.0.2"
+      }
+    },
+    {
+      "name": "Humidity Sensor 1", 
+      "type": "humidity",
+      "model": "DHT22",
+      "location": "Building A, Room 101",
+      "capabilities": ["read_humidity"],
+      "metadata": {
+        "manufacturer": "AOSONG",
+        "firmware_version": "2.1.0"
+      }
+    },
+    {
+      "name": "Smart Thermostat 1",
+      "type": "thermostat", 
+      "model": "ST-1000",
+      "location": "Building A, Room 102",
+      "capabilities": ["read_temperature", "set_temperature", "read_mode"],
+      "metadata": {
+        "manufacturer": "Generic",
+        "firmware_version": "3.5.0"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "name": "High Temperature Alert",
+      "condition": "temperature > 28.0",
+      "action": "send_notification('High temperature detected: ${temperature}°C')",
+      "triggerDevice": "Temperature Sensor 1"
+    },
+    {
+      "name": "Turn on AC",
+      "condition": "temperature > 26.0",
+      "action": "turn_on('Smart Thermostat 1')",
+      "triggerDevice": "Temperature Sensor 1"
+    }
+  ]
+}

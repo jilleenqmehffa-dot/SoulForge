@@ -1,0 +1,56 @@
+# 应用配置文件示例
+# 将此文件复制为 app_config.yaml 并根据您的环境进行调整
+
+server:
+  port: "8080"
+  host: "0.0.0.0"
+  read_timeout: 30  # seconds
+  write_timeout: 30  # seconds
+  cors:
+    enabled: true
+    allowed_origins:
+      - "http://localhost:3000"
+      - "http://localhost:8080"
+      - "https://yourdomain.com"
+    allowed_methods:
+      - "GET"
+      - "POST"
+      - "PUT"
+      - "DELETE"
+      - "OPTIONS"
+    allowed_headers:
+      - "Content-Type"
+      - "Authorization"
+      - "X-Requested-With"
+    exposed_headers:
+      - "Content-Length"
+      - "Access-Control-Allow-Origin"
+      - "Access-Control-Allow-Credentials"
+    allow_credentials: true
+
+mqtt:
+  broker_url: "tcp://mqtt-broker:1883"  # 使用tcp://或tls://用于安全连接
+  client_id: "soulforge-server"
+  username: ""
+  password: ""
+  qos: 1  # Quality of Service level
+  retained: false
+  connection_retries: 3
+
+influxdb:
+  url: "http://influxdb:8086"
+  token: "your-influxdb-token"
+  org: "soulforge-org"
+  bucket: "sensor-data"
+  username: ""
+  password: ""
+  timeout: 30  # seconds
+
+database:
+  path: "./data/app.db"  # SQLite数据库路径
+
+security:
+  jwt_secret: "your-super-secret-jwt-key-change-this-in-production"  # 生产环境中更换更安全的密钥
+  api_key_length: 32  # API密钥长度
+  session_ttl: 60  # 会话超时时间(分钟)
+  password_salt: "your-password-salt"  # 密码盐值
